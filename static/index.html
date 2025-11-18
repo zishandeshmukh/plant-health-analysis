@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease AI Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg { 
+            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%); 
+        }
+        .disease-card {
+            transition: all 0.3s ease;
+        }
+        .disease-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .severity-critical { border-left: 4px solid #7c2d12; }
+        .severity-high { border-left: 4px solid #ef4444; }
+        .severity-medium { border-left: 4px solid #f59e0b; }
+        .severity-low { border-left: 4px solid #10b981; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen">
+        <!-- Header -->
+        <div class="gradient-bg text-white py-16">
+            <div class="container mx-auto px-4 text-center">
+                <div class="mb-4">
+                    <span class="text-6xl">🌱</span>
+                </div>
+                <h1 class="text-5xl font-bold mb-4">Plant Disease AI Analyzer</h1>
+                <p class="text-xl mb-8 max-w-2xl mx-auto">
+                    Powered by YOLOv8 and EfficientNet for state-of-the-art detection
+                    and classification.
+                </p>
+                <div class="flex justify-center space-x-8 text-sm">
+                    <div class="flex items-center">
+                        <span class="w-3 h-3 bg-green-400 rounded-full mr-2"></span>
+                        YOLOv8 Leaf Detection
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-3 h-3 bg-blue-400 rounded-full mr-2"></span>
+                        EfficientNet Classification
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-3 h-3 bg-yellow-400 rounded-full mr-2"></span>
+                        Expert Recommendations
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="container mx-auto px-4 py-12 -mt-20">
+            <div class="max-w-4xl mx-auto">
+                <!-- Upload Form -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                        </svg>
+                        Upload Plant Image for Analysis
+                    </h2>
+                    
+                    <form id="upload-form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Image File</label>
+                            <input type="file" id="image-input" name="image" accept="image/*" 
+                                   class="w-full text-sm text-gray-500 file:mr-4 file:py-3 file:px-6 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100 border border-gray-300 rounded-lg cursor-pointer" required>
+                            <p class="text-xs text-gray-500 mt-1">Supported: JPG, PNG, WebP (Max: 20MB)</p>
+                        </div>
+                        
+                        <div id="image-preview" class="hidden">
+                            <div class="border-2 border-dashed border-gray-200 rounded-lg p-6 text-center">
+                                <img id="preview-img" src="" alt="Preview" class="max-w-full h-80 object-contain mx-auto rounded-lg shadow-md">
+                                <p class="text-sm text-gray-600 mt-2">Image ready for analysis</p>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" id="analyze-btn" 
+                                class="w-full bg-gradient-to-r from-green-600 to-green-700 text-white py-4 px-8 rounded-lg hover:from-green-700 hover:to-green-800 transition-all duration-300 font-semibold text-lg shadow-lg transform hover:scale-105 flex items-center justify-center">
+                            <span id="analyze-text">🔬 Analyze Plant Health</span>
+                            <span id="analyze-loading" class="hidden">
+                                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                Analyzing with AI...
+                            </span>
+                        </button>
+                    </form>
+                    
+                    <div id="loading" class="hidden text-center py-12">
+                        <svg class="animate-spin h-12 w-12 text-green-600 mx-auto mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-2">Analyzing Plant Image</h3>
+                        <p class="text-gray-600">Using YOLOv8 and EfficientNet models...</p>
+                    </div>
+                </div>
+                
+                <!-- Error Message -->
+                <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+                    <strong class="font-bold">Error:</strong>
+                    <span class="block sm:inline" id="error-text"></span>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results" class="hidden space-y-8">
+                    <!-- Overall Summary Card -->
+                    <div class="bg-white rounded-2xl shadow-xl p-6 fade-in-up">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Analysis Report
+                        </h2>
+                        <div id="plant-info" class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-lg border border-green-100"></div>
+                        <div id="statistics" class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-6"></div>
+                    </div>
+
+                    <!-- Disease Details Card -->
+                    <div class="bg-white rounded-2xl shadow-xl p-6 fade-in-up">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.977l-.11.067a2 2 0 01-2.092 0l-.11-.067a6 6 0 00-3.86-.977l-2.387.477a2 2 0 00-1.022.547M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                            Detected Leaf Analysis
+                        </h2>
+                        <div id="disease-results" class="space-y-4"></div>
+                    </div>
+
+                    <!-- Treatment Plan Card -->
+                    <div class="bg-white rounded-2xl shadow-xl p-6 fade-in-up">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                            </svg>
+                            Recommended Treatment Plan
+                        </h2>
+                        <div id="treatment-recommendations"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const uploadForm = document.getElementById('upload-form');
+            const imageInput = document.getElementById('image-input');
+            const imagePreview = document.getElementById('image-preview');
+            const previewImg = document.getElementById('preview-img');
+            const loading = document.getElementById('loading');
+            const results = document.getElementById('results');
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const analyzeText = document.getElementById('analyze-text');
+            const analyzeLoading = document.getElementById('analyze-loading');
+            const errorMessage = document.getElementById('error-message');
+            const errorText = document.getElementById('error-text');
+
+            // API Endpoint
+            const API_URL = '/analyze'; // Calls the same server
+
+            // Image preview handler
+            imageInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    if (file.size > 20 * 1024 * 1024) { // 20MB check
+                        showError('Image too large. Please select an image under 20MB.');
+                        imageInput.value = ''; // Clear selection
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        previewImg.src = e.target.result;
+                        imagePreview.classList.remove('hidden');
+                        results.classList.add('hidden');
+                        errorMessage.classList.add('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Form submission handler
+            uploadForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const imageFile = imageInput.files[0];
+                if (!imageFile) {
+                    showError('Please select an image file first.');
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append('image', imageFile);
+
+                // Show loading state
+                loading.classList.remove('hidden');
+                analyzeText.classList.add('hidden');
+                analyzeLoading.classList.remove('hidden');
+                analyzeBtn.disabled = true;
+                results.classList.add('hidden');
+                errorMessage.classList.add('hidden');
+                
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.detail || `Analysis failed with status: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    displayEnhancedResults(data);
+                    
+                } catch (error) {
+                    console.error('Error:', error);
+                    showError(error.message);
+                } finally {
+                    loading.classList.add('hidden');
+                    analyzeText.classList.remove('hidden');
+                    analyzeLoading.classList.add('hidden');
+                    analyzeBtn.disabled = false;
+                }
+            });
+
+            function showError(message) {
+                errorText.textContent = message;
+                errorMessage.classList.remove('hidden');
+            }
+
+            // This is the main function to build the results UI
+            function displayEnhancedResults(data) {
+                const recommendations = data.recommendations || {};
+                const healthScore = Math.round(recommendations.overall_health_score || 0);
+                const healthColor = healthScore >= 80 ? 'text-green-600' : healthScore >= 60 ? 'text-yellow-600' : 'text-red-600';
+                
+                // --- 1. Plant Identification ---
+                document.getElementById('plant-info').innerHTML = `
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <h3 class="text-lg font-semibold text-gray-700 mb-2">Detected Plant</h3>
+                            <p class="text-3xl font-bold text-green-700 capitalize">${data.detected_plant_type.replace(/_/g, ' ')}</p>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-lg font-semibold text-gray-700 mb-2">Detection Confidence</h4>
+                            <p class="text-3xl font-bold text-green-700">${Math.round(data.confidence * 100)}%</p>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-lg font-semibold text-gray-700 mb-2">Processing Time</h4>
+                            <p class="text-3xl font-bold text-blue-600">${data.processing_time.toFixed(2)}s</p>
+                        </div>
+                    </div>
+                `;
+
+                // --- 2. Statistics ---
+                document.getElementById('statistics').innerHTML = `
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg text-center border border-blue-200">
+                        <p class="text-3xl font-bold text-blue-600">${data.total_leaves}</p>
+                        <p class="text-sm text-blue-700 font-medium">Leaves Analyzed</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-lg text-center border border-red-200">
+                        <p class="text-3xl font-bold text-red-600">${data.diseased_leaves}</p>
+                        <p class="text-sm text-red-700 font-medium">Issues Detected</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg text-center border border-green-200">
+                        <p class="text-3xl font-bold text-green-600">${data.healthy_leaves}</p>
+                        <p class="text-sm text-green-700 font-medium">Healthy Leaves</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg text-center border border-purple-200">
+                        <p class="text-3xl font-bold ${healthColor}">${healthScore}%</p>
+                        <p class="text-sm text-purple-700 font-medium">Overall Health Score</p>
+                    </div>
+                `;
+
+                // --- 3. Disease Details ---
+                let diseaseHtml = '';
+                if (data.predictions && data.predictions.length > 0) {
+                    data.predictions.forEach(pred => {
+                        const severityConfig = {
+                            'critical': { class: 'severity-critical bg-red-100', icon: '🚨', color: 'text-red-700' },
+                            'high': { class: 'severity-high bg-red-50', icon: '🚨', color: 'text-red-700' },
+                            'medium': { class: 'severity-medium bg-yellow-50', icon: '⚠️', color: 'text-yellow-700' },
+                            'low': { class: 'severity-low bg-green-50', icon: '✅', color: 'text-green-700' }
+                        };
+                        const config = severityConfig[pred.severity] || severityConfig['low'];
+                        
+                        diseaseHtml += `
+                            <div class="disease-card border rounded-lg p-6 ${config.class}">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="flex items-center">
+                                        <span class="text-2xl mr-3">${config.icon}</span>
+                                        <div>
+                                            <h3 class="font-bold text-xl ${config.color}">Leaf ${pred.id}: ${pred.disease.split('___').pop().replace(/_/g, ' ')}</h3>
+                                            <p class="text-sm ${config.color} opacity-75">Severity: ${pred.severity.toUpperCase()}</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="px-3 py-1 rounded-full text-sm font-bold ${config.color} bg-white shadow-sm">${Math.round(pred.confidence * 100)}%</div>
+                                        <p class="text-xs mt-1 ${config.color} opacity-75">Confidence</p>
+                                    </div>
+                                </div>
+                                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                    <div>
+                                        <p class="mb-2"><strong>Symptoms:</strong><br>${pred.symptoms}</p>
+                                        <p class="mb-2"><strong>Treatment:</strong><br>${pred.treatment}</p>
+                                    </div>
+                                    <div>
+                                        <p class="mb-2"><strong>Schedule:</strong><br>${pred.schedule}</p>
+                                        <p><strong>Prevention:</strong><br>${pred.preventive}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+                document.getElementById('disease-results').innerHTML = diseaseHtml;
+
+                // --- 4. Treatment Plan ---
+                const fertilizerPlan = recommendations.fertilizer_plan || {};
+                const treatmentSchedule = recommendations.treatment_schedule || [];
+                document.getElementById('treatment-recommendations').innerHTML = `
+                    <div class="space-y-6">
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-blue-50 border border-blue-200 p-6 rounded-lg">
+                                <h3 class="font-bold text-blue-800 mb-4">⚡ Immediate Action</h3>
+                                <ul class="text-sm space-y-2">
+                                    ${(fertilizerPlan.immediate && fertilizerPlan.immediate.length > 0) ? fertilizerPlan.immediate.map(f => `<li>• ${f}</li>`).join('') : '<li>• Continue routine care</li>'}
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 border border-green-200 p-6 rounded-lg">
+                                <h3 class="font-bold text-green-800 mb-4">🌱 Long-term Plan</h3>
+                                <ul class="text-sm space-y-2">
+                                    ${(fertilizerPlan.long_term && fertilizerPlan.long_term.length > 0) ? fertilizerPlan.long_term.map(f => `<li>• ${f}</li>`).join('') : '<li>• Regular maintenance</li>'}
+                                </ul>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 p-6 rounded-lg">
+                                <h3 class="font-bold text-red-800 mb-4">🚫 Avoid</h3>
+                                <ul class="text-sm space-y-2">
+                                    ${(fertilizerPlan.avoid && fertilizerPlan.avoid.length > 0) ? fertilizerPlan.avoid.map(f => `<li>• ${f}</li>`).join('') : '<li>• No specific restrictions</li>'}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+                            <h3 class="font-bold text-gray-800 mb-4">📅 Treatment Timeline</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm">
+                                    <thead>
+                                        <tr class="bg-gray-200">
+                                            <th class="p-3 text-left font-semibold">Period</th>
+                                            <th class="p-3 text-left font-semibold">Action</th>
+                                            <th class="p-3 text-left font-semibold">Application</th>
+                                            <th class="p-3 text-left font-semibold">Notes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${treatmentSchedule.map((item, index) => `
+                                            <tr class="border-t ${index % 2 === 0 ? 'bg-white' : 'bg-gray-100'}">
+                                                <td class="p-3 font-medium">${item.week}</td>
+                                                <td class="p-3">${item.primary_fertilizer}</td>
+                                                <td class="p-3">${item.application}</td>
+                                                <td class="p-3 text-xs">${item.notes || item.disease_treatment}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Show results and scroll
+                results.classList.remove('hidden');
+                results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    </script>
+</body>
+</html>

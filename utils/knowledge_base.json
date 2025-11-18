@@ -1,0 +1,188 @@
+{
+  "plants": {
+    "Tomato": {
+      "scientific_name": "Solanum lycopersicum",
+      "fertilizers": ["DAP", "NPK 19:19:19", "Potassium Nitrate", "Calcium Nitrate", "Magnesium Sulphate"],
+      "growth_tips": "Ensure proper drainage, avoid overhead watering, maintain soil pH 6.0-6.8",
+      "optimal_temperature": "20-25°C",
+      "water_requirements": "Regular watering, avoid waterlogging",
+      "common_pests": ["Whitefly", "Aphids", "Tomato Hornworm"],
+      "harvest_time": "75-85 days from transplanting"
+    },
+    "Rice": {
+      "scientific_name": "Oryza sativa",
+      "fertilizers": ["Urea", "Single Super Phosphate", "MOP", "Zinc Sulphate", "NPK 20:10:10"],
+      "growth_tips": "Maintain proper water levels, monitor for pest infestations, ensure good drainage in non-flooded periods",
+      "optimal_temperature": "20-35°C",
+      "water_requirements": "Flooded conditions during growing season",
+      "common_pests": ["Brown Plant Hopper", "Stem Borer", "Rice Bug"],
+      "harvest_time": "90-120 days from sowing"
+    },
+    "Cotton": {
+      "scientific_name": "Gossypium hirsutum",
+      "fertilizers": ["NPK 17:17:17", "Boron", "Zinc Sulphate", "MOP", "Calcium Nitrate"],
+      "growth_tips": "Ensure adequate spacing, monitor for bollworm, maintain proper soil moisture",
+      "optimal_temperature": "21-27°C",
+      "water_requirements": "Moderate, avoid excessive moisture during boll formation",
+      "common_pests": ["Bollworm", "Aphids", "Thrips"],
+      "harvest_time": "150-180 days from sowing"
+    },
+    "Banana": {
+      "scientific_name": "Musa acuminata",
+      "fertilizers": ["NPK 19:19:19", "Potassium Sulphate", "Magnesium Sulphate", "Calcium Nitrate"],
+      "growth_tips": "Provide adequate water, protect from strong winds, ensure good drainage",
+      "optimal_temperature": "26-30°C",
+      "water_requirements": "High water requirement, consistent moisture",
+      "common_pests": ["Nematodes", "Weevils", "Aphids"],
+      "harvest_time": "9-12 months from planting"
+    },
+    "Wheat": {
+      "scientific_name": "Triticum aestivum",
+      "fertilizers": ["Urea", "DAP", "MOP", "Zinc Sulphate", "NPK 12:32:16"],
+      "growth_tips": "Ensure proper seeding depth, monitor for rust diseases, maintain soil moisture during grain filling",
+      "optimal_temperature": "15-25°C",
+      "water_requirements": "Moderate, critical during tillering and grain filling",
+      "common_pests": ["Aphids", "Hessian Fly", "Army Worm"],
+      "harvest_time": "110-130 days from sowing"
+    },
+    "Maize": {
+      "scientific_name": "Zea mays",
+      "fertilizers": ["NPK 20:20:0", "Urea", "Zinc Sulphate", "Boron", "DAP"],
+      "growth_tips": "Maintain proper plant density, ensure adequate nitrogen, protect from wind damage",
+      "optimal_temperature": "21-27°C",
+      "water_requirements": "Moderate to high, critical during tasseling and grain filling",
+      "common_pests": ["Fall Army Worm", "Corn Borer", "Aphids"],
+      "harvest_time": "90-120 days from sowing"
+    }
+  },
+  "diseases": {
+    "healthy": {
+        "name": "Healthy",
+        "crop": "All", 
+        "plant_type": "all",
+        "severity": "low", 
+        "symptoms": "No disease symptoms detected - vibrant green color, uniform texture",
+        "treatment": "Continue regular monitoring and preventive measures",
+        "fertilizers": {"immediate": ["npm_complex"], "long_term": ["vermicompost", "fym"], "avoid": []},
+        "schedule": "Regular nutrient management as per crop requirements",
+        "preventive": "Maintain balanced nutrition and good agronomic practices"
+    },
+    "Bacterial_Blight": {
+      "name": "Bacterial Blight",
+      "scientific_name": "Xanthomonas oryzae",
+      "remedy": "Apply copper-based bactericide (Copper Oxychloride 50% WP @ 3g/L), improve air circulation, remove infected plant parts",
+      "fertilizer": "Potassium-rich fertilizer (MOP @ 25kg/acre) to boost immunity",
+      "severity": "high",
+      "prevention": "Use resistant varieties, avoid overhead irrigation, maintain field sanitation",
+      "symptoms": "Water-soaked lesions, yellowing of leaf margins, bacterial ooze",
+      "favorable_conditions": "High humidity (>80%), temperature 25-30°C, poor drainage",
+      "organic_remedy": "Neem oil spray (5ml/L), Pseudomonas fluorescens application",
+      "fertilizers": {"immediate": ["npm_complex", "zinc_sulphate"], "long_term": ["vermicompost", "neem_cake"], "avoid": ["urea"]},
+      "schedule": "Spray at 15-day intervals, 3 applications"
+    },
+    "Brown_Spot": {
+      "name": "Brown Spot",
+      "scientific_name": "Bipolaris oryzae",
+      "remedy": "Apply propiconazole (25% EC @ 1ml/L) or mancozeb (75% WP @ 2g/L)",
+      "fertilizer": "Balanced NPK fertilizer (19:19:19 @ 25kg/acre)",
+      "severity": "medium",
+      "prevention": "Ensure proper nutrition, avoid water stress, use certified seeds",
+      "symptoms": "Small brown spots with gray centers, yellowing of leaves",
+      "favorable_conditions": "High humidity, nutrient deficiency, water stress",
+      "organic_remedy": "Trichoderma viride application, proper crop rotation",
+      "fertilizers": {"immediate": ["dap", "mop"], "long_term": ["fym"], "avoid": []},
+      "schedule": "Apply at tillering and flowering stages"
+    },
+    "Late_Blight": {
+      "name": "Late Blight",
+      "scientific_name": "Phytophthora infestans",
+      "remedy": "Spray copper fungicide (Bordeaux mixture 1%) or metalaxyl + mancozeb (72% WP @ 2g/L), remove infected leaves immediately",
+      "fertilizer": "Balanced NPK fertilizer with calcium (NPK 19:19:19 + Calcium Nitrate @ 20kg/acre)",
+      "severity": "high",
+      "prevention": "Improve air circulation, avoid wet foliage, use resistant varieties",
+      "symptoms": "Dark water-soaked lesions, white fungal growth on leaf undersides",
+      "favorable_conditions": "Cool moist weather, temperature 15-20°C, high humidity",
+      "organic_remedy": "Baking soda spray (5g/L), copper sulfate application",
+      "fertilizers": {"immediate": ["npm_high_p", "zinc_sulphate"], "long_term": ["vermicompost"], "avoid": []},
+      "schedule": "Spray at first sign, repeat every 7-10 days"
+    },
+    "Leaf_Mold": {
+      "name": "Leaf Mold",
+      "scientific_name": "Passalora fulva",
+      "remedy": "Apply azoxystrobin (23% SC @ 1ml/L) or chlorothalonil (75% WP @ 2g/L)",
+      "fertilizer": "Potassium-rich fertilizer (Potassium Sulphate @ 25kg/acre)",
+      "severity": "medium",
+      "prevention": "Reduce humidity, improve ventilation, avoid overcrowding",
+      "symptoms": "Yellow spots on upper leaves, olive-green mold on undersides",
+      "favorable_conditions": "High humidity (>85%), poor air circulation, temperature 22-24°C",
+      "organic_remedy": "Milk spray (1:10 ratio), proper plant spacing",
+      "fertilizers": {"immediate": ["npm_high_k"], "long_term": ["vermicompost"], "avoid": []},
+      "schedule": "Weekly spray until symptoms disappear"
+    },
+    "Powdery_Mildew": {
+      "name": "Powdery Mildew",
+      "scientific_name": "Erysiphe cichoracearum",
+      "remedy": "Apply sulfur fungicide (80% WP @ 3g/L), avoid overhead irrigation, improve air circulation",
+      "fertilizer": "Potassium-rich fertilizer (MOP @ 25kg/acre)",
+      "severity": "medium",
+      "prevention": "Ensure good air circulation, avoid overcrowding, maintain proper plant spacing",
+      "symptoms": "White powdery growth on leaves, stunted growth, leaf distortion",
+      "favorable_conditions": "High humidity with dry leaves, temperature 20-30°C, poor air circulation",
+      "organic_remedy": "Baking soda spray (5g/L), neem oil application (5ml/L)",
+      "fertilizers": {"immediate": ["npm_complex", "mop"], "long_term": ["vermicompost"], "avoid": ["excessive_nitrogen"]},
+      "schedule": "Apply at first appearance, repeat in 15 days"
+    },
+    "Septoria_Leaf_Spot": {
+      "name": "Septoria Leaf Spot",
+      "scientific_name": "Septoria lycopersici",
+      "remedy": "Apply chlorothalonil (75% WP @ 2g/L) or mancozeb (75% WP @ 2.5g/L)",
+      "fertilizer": "Balanced NPK with micronutrients (NPK 19:19:19 + micronutrient mix @ 25kg/acre)",
+      "severity": "medium",
+      "prevention": "Remove plant debris, avoid overhead watering, crop rotation",
+      "symptoms": "Small circular spots with dark borders, yellowing and defoliation",
+      "favorable_conditions": "Warm humid weather, temperature 20-25°C, overhead irrigation",
+      "organic_remedy": "Copper soap fungicide, proper sanitation practices",
+      "fertilizers": {"immediate": ["dap", "mop"], "long_term": ["fym"], "avoid": []},
+      "schedule": "Spray every 10-14 days"
+    },
+    "Target_Spot": {
+      "name": "Target Spot",
+      "scientific_name": "Corynespora cassiicola",
+      "remedy": "Apply azoxystrobin (23% SC @ 1ml/L) or propiconazole (25% EC @ 1ml/L)",
+      "fertilizer": "Potassium and phosphorus rich fertilizer (NPK 0:52:34 @ 25kg/acre)",
+      "severity": "medium",
+      "prevention": "Crop rotation, remove infected plant material, avoid overhead watering",
+      "symptoms": "Circular spots with concentric rings, yellowing and defoliation",
+      "favorable_conditions": "High humidity, temperature 20-30°C, poor air circulation",
+      "organic_remedy": "Trichoderma application, proper field sanitation",
+      "fertilizers": {"immediate": ["npm_high_p"], "long_term": ["bone_meal"], "avoid": []},
+      "schedule": "Spray every 14 days"
+    },
+    "Mosaic_Virus": {
+      "name": "Mosaic Virus",
+      "scientific_name": "Tobacco Mosaic Virus",
+      "remedy": "Remove infected plants immediately, control aphid vectors with imidacloprid (17.8% SL @ 0.3ml/L)",
+      "fertilizer": "High potassium fertilizer (Potassium Sulphate @ 30kg/acre) to boost resistance",
+      "severity": "high",
+      "prevention": "Use virus-free seeds, control insect vectors, maintain field sanitation",
+      "symptoms": "Mottled yellow and green patterns on leaves, stunted growth, reduced yield",
+      "favorable_conditions": "Presence of vectors (aphids), mechanical transmission, infected seeds",
+      "organic_remedy": "Neem oil for vector control (5ml/L), removal of infected plants",
+      "fertilizers": {"immediate": ["npm_high_k"], "long_term": ["vermicompost"], "avoid": []},
+      "schedule": "Weekly spray for vector control"
+    },
+    "Yellow_Leaf_Curl": {
+      "name": "Yellow Leaf Curl",
+      "scientific_name": "Tomato Yellow Leaf Curl Virus",
+      "remedy": "Control whitefly vectors with thiamethoxam (25% WG @ 0.3g/L), remove infected plants",
+      "fertilizer": "Balanced fertilizer with micronutrients (NPK 19:19:19 + Zinc, Boron @ 25kg/acre)",
+      "severity": "high",
+      "prevention": "Use resistant varieties, control whitefly, maintain field hygiene",
+      "symptoms": "Upward curling of leaves, yellowing, stunted growth, reduced fruit set",
+      "favorable_conditions": "High whitefly population, warm weather (25-30°C), poor field sanitation",
+      "organic_remedy": "Yellow sticky traps for whiteflies, reflective mulch, neem oil spray",
+      "fertilizers": {"immediate": ["npm_complex", "zinc_sulphate", "borax"], "long_term": ["vermicompost"], "avoid": []},
+      "schedule": "Weekly spray for vector control"
+    }
+  }
+}

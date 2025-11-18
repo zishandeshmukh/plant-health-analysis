@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+.history/
+plantvillage*
+*.pt
+plant_disease_m*
+plant_disease_c*

@@ -1,0 +1,126 @@
+# Plant Health Analysis System Configuration
+
+# Model Configuration
+models:
+  yolo:
+    path: "models/plant_yolo.pt"
+    confidence_threshold: 0.3
+    nms_threshold: 0.5
+    input_size: 640
+    
+  cnn:
+    type: "efficientnet"  # options: efficientnet, resnet
+    path: "models/disease_classifier.pt"
+    input_size: 224
+    confidence_threshold: 0.5
+    use_ensemble: true
+    ensemble_crops: 5
+
+# Class Definitions
+classes:
+  plants:
+    - "Tomato"
+    - "Rice" 
+    - "Cotton"
+    - "Banana"
+    - "Wheat"
+    - "Maize"
+    - "Other"
+    
+  diseases:
+    - "Healthy"
+    - "Bacterial_Blight"
+    - "Brown_Spot"
+    - "Late_Blight"
+    - "Leaf_Mold"
+    - "Powdery_Mildew"
+    - "Septoria_Leaf_Spot"
+    - "Target_Spot"
+    - "Mosaic_Virus"
+    - "Yellow_Leaf_Curl"
+
+# Image Processing
+image_processing:
+  max_size: 640
+  min_detection_area: 1000
+  enhancement:
+    apply_clahe: true
+    clahe_clip_limit: 3.0
+    clahe_grid_size: [8, 8]
+  
+  augmentation:
+    enable_tta: true  # Test Time Augmentation
+    flip_probability: 0.5
+    rotation_range: [-5, 5]
+    brightness_range: [0.8, 1.2]
+
+# Performance Settings
+performance:
+  batch_size: 1
+  max_inference_time: 3.0  # seconds
+  enable_gpu_acceleration: true
+  memory_optimization: true
+  
+# Post-processing
+post_processing:
+  apply_nms: true
+  merge_overlapping: true
+  overlap_threshold: 0.7
+  filter_small_detections: true
+  min_detection_area: 1000
+
+# Knowledge Base
+knowledge_base:
+  path: "utils/knowledge_base.json"
+  include_organic_remedies: true
+  include_prevention_tips: true
+  include_nutrient_management: true
+
+# UI Configuration  
+ui:
+  theme: "light"
+  show_confidence_scores: true
+  show_bounding_boxes: true
+  max_file_size_mb: 10
+  supported_formats: ["jpg", "jpeg", "png", "bmp"]
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/plant_health_system.log"
+  max_size_mb: 10
+  backup_count: 5
+
+# Deployment
+deployment:
+  port: 8501
+  host: "0.0.0.0"
+  enable_cors: true
+  max_request_size_mb: 16
+  
+  # Render-specific settings
+  render:
+    build_command: "pip install -r requirements.txt"
+    start_command: "streamlit run app.py --server.port=$PORT --server.address=0.0.0.0"
+    health_check_path: "/_stcore/health"
+
+# Monitoring and Analytics
+monitoring:
+  enable_performance_tracking: true
+  log_inference_times: true
+  track_model_accuracy: true
+  export_metrics: false
+
+# Security
+security:
+  enable_input_validation: true
+  max_image_dimensions: [4000, 4000]
+  allowed_mime_types: ["image/jpeg", "image/png", "image/bmp"]
+  scan_uploads: false
+
+# Cache Settings
+cache:
+  enable_model_caching: true
+  enable_result_caching: false
+  cache_ttl_seconds: 3600
